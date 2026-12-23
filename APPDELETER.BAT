@@ -1,5 +1,5 @@
 @echo off
-echo The Meklin Method 2026
+echo The Meklin Method 2026 - Github A2 Destroyer Kit
 setlocal EnableDelayedExpansion
 set "DRYRUN=0"
 set "TARGET_DRIVE=C:\"
@@ -101,6 +101,7 @@ $TargetPrefixes = @(
 )
 
 $ExcludePrefixes = @(
+    "amd64_microsoft-windows-fileexplorer-common",
     "Microsoft.NET.Native.Framework",
     "Microsoft.NET.Native.Runtime",
     "Microsoft.UI.Xaml",
@@ -187,7 +188,7 @@ Write-Host " Drive : $Drive" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
 if (-not $DryRun) {
-    foreach ($Svc in @("AppXSvc","ClipSVC","InstallService","TokenBroker","wlidsvc","LicenseManager","FrameServer","FrameServerMonitor")) { Stop-Service -Name $Svc -Force -ErrorAction SilentlyContinue }
+    foreach ($Svc in @("TrustedInstaller","AppXSvc","ClipSVC","InstallService","TokenBroker","wlidsvc","LicenseManager","FrameServer","FrameServerMonitor")) { Stop-Service -Name $Svc -Force -ErrorAction SilentlyContinue }
     $UwpHosts = @("Cortana","SearchHost","SearchApp","StartMenuExperienceHost","ShellExperienceHost","RuntimeBroker","ApplicationFrameHost","WinStore.App","YourPhone","PhoneExperienceHost","GameBar","Microsoft.Notes","HxOutlook","HxTsr","Video.UI","Music.UI","WindowsCamera")
     Get-Process -Name $UwpHosts -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
