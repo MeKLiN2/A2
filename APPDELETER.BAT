@@ -21,6 +21,10 @@ $DryRun = ($env:DRYRUN -eq "1")
 $Drive  = if ($env:TARGET_DRIVE) { $env:TARGET_DRIVE.TrimEnd('\') + '\' } else { "C:\" }
 
 $TargetPrefixes = @(
+    "BingWeather",
+    "Copilot",
+    "BingSearch",
+    "microsoftedgedevtoolsclient",
     "Windows.PrintDialog",
     "Microsoft.Windows.ShellExperienceHost",
     "Microsoft.Windows.ParentalControls",
@@ -233,8 +237,11 @@ while ($Stack.Count -gt 0) {
 }
 
 $MatchedPaths = $FoundPaths | Sort-Object { $_.Length } -Descending -Unique
-if (-not $MatchedPaths) { Write-Host "No matching folders found on $Drive." -ForegroundColor Green; exit 0 }
-Write-Host "Found $($MatchedPaths.Count) matching folder(s):" -ForegroundColor White
+if (-not $MatchedPaths) {
+    Write-Host "No matching folders found on $Drive. Continuing to WinSxS..." -ForegroundColor Green
+} else {
+    Write-Host "Found $($MatchedPaths.Count) matching folder(s):" -ForegroundColor White
+}
 
 $ExplorerWasStopped = $false
 $ProtectedNames = @("System","Idle","csrss","wininit","winlogon","lsass","services","smss","svchost")
@@ -421,8 +428,41 @@ try {
         }
     }
 
+# Sweep remaining files across AppRepository and all folders matching target prefixes
+$FileDirs = @($Drive)
+Get-ChildItem -Path $Drive -Directory -Force -EA 0 | ForEach-Object { $FileDirs += $_.FullName }
+Get-ChildItem -Path $Drive -Filter "AppRepository" -Directory -Recurse -Force -EA 0 | ForEach-Object {
+    Get-ChildItem -Path $_.FullName -File -Force -EA 0 | Where-Object {
+        ($_.Name -match $TargetRegex) -and ($_.Name -notmatch $ExcludeRegex)
+    } | ForEach-Object {
+        if ($DryRun) { Write-Host "[DRY FILE] $($_.FullName)" -ForegroundColor Yellow }
+        else {
+            icacls "$($_.FullName)" /setowner "*S-1-5-32-544" /C /Q >$null 2>&1
+            icacls "$($_.FullName)" /grant "*S-1-5-32-544:F" /C /Q >$null 2>&1
+            attrib -R -H -S "$($_.FullName)" >$null 2>&1
+            Remove-Item -LiteralPath $_.FullName -Force -EA 0
+        }
+    }
 }
 
+# Sweep WinSxS\Temp subfolders (PendingRenames, InFlight, PendingDeletes)
+foreach ($Root in $WinSxSRoots) {
+    $TempPath = Join-Path $Root "Temp"
+    if (-not (Test-Path -LiteralPath $TempPath)) { continue }
+    Get-ChildItem -LiteralPath $TempPath -File -Recurse -Force -EA 0 |
+        Where-Object { Test-WinSxSMatch $_.Name } |
+        ForEach-Object {
+            if ($DryRun) { Write-Host "[DRY TEMP] $($_.FullName)" -ForegroundColor Yellow }
+            else {
+                icacls "$($_.FullName)" /setowner "*S-1-5-32-544" /C /Q >$null 2>&1
+                icacls "$($_.FullName)" /grant "*S-1-5-32-544:F" /C /Q >$null 2>&1
+                attrib -R -H -S "$($_.FullName)" >$null 2>&1
+                cmd /c del /f /q "$($_.FullName)" >$null 2>&1
+            }
+        }
+}
+
+}
 finally {
     Remove-Item -LiteralPath $EmptyDir -Recurse -Force -ErrorAction SilentlyContinue
 }
