@@ -9,10 +9,12 @@ echo %userprofile%
 C:\WINDOWS\SYSTEM32\WHOAMI.EXE /USER
 echo.
 echo.
-echo [1] Run W10Privacy
+echo [1] Run All
+echo [0] Exit
 echo.
 set /P c=Press a key then press Enter: 
 if /I "%c%" EQU "1" goto :all
+if /I "%c%" EQU "0" goto :somewhere_else
 :all
 :choice
 set /P c=Are you sure you want to delete a lot of stuff? press key [Y/N] then press ENTER 
@@ -22,74 +24,6 @@ goto :choice
 :somewhere
 REG DELETE HKEY_LOCAL_MACHINE\SOFTWARE\AMDLOG /F
 reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v ParseAutoexec /f
-DEL /F /Q C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS
-COPY %SCRIPTPATH%\HOSTS.TXT C:\WINDOWS\SYSTEM32\DRIVERS\ETC\HOSTS /Y
-copy %SCRIPTPATH%\quake.ahk %systemdrive%\windows\system32
-copy %SCRIPTPATH%\autohotkeyu64.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\MouseSC_x64.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\nsudo.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\inject.bat %systemdrive%\windows\system32
-copy %SCRIPTPATH%\inject2.bat %systemdrive%\windows\system32
-copy %SCRIPTPATH%\desktop.dll %systemdrive%\windows\system32
-copy %SCRIPTPATH%\injector.exe %systemdrive%\windows\system32
-%SCRIPTPATH%\mousesc_x64.exe /PointerPrecision:Disable
-%SCRIPTPATH%\mousesc_x64.exe /speed:4
-%SCRIPTPATH%\mousesc_x64.exe /VerticalScroll:3
-%SCRIPTPATH%\mousesc_x64.exe /HorizontalScroll:3
-%SCRIPTPATH%\mousesc_x64.exe /PrimaryButton:Left
-ren %systemdrive%\windows\system32\taskmgr.exe taskmgr2.exe
-copy %SCRIPTPATH%\processhacker.exe %systemdrive%\windows\system32\taskmgr.exe
-copy %SCRIPTPATH%\processhacker.sig %systemdrive%\windows\system32
-copy %SCRIPTPATH%\kprocesshacker.sys %systemdrive%\windows\system32
-copy %SCRIPTPATH%\setacl.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\powersettingsexplorePromoteDemoteUncheck100ac.png %systemdrive%\windows\system32
-copy %SCRIPTPATH%\RemoveFreesyncCRU.png %systemdrive%\windows\system32
-copy %SCRIPTPATH%\DEVCON.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\fcv.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\sharpkeys.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\rcv.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\cru.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\notcpucores64.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7Z.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7Z.SFX %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7ZCON.SFX %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7ZFM.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7ZG.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7-ZIP.DLL %systemdrive%\windows\system32
-copy %SCRIPTPATH%\7Z\7-ZIP32.DLL %systemdrive%\windows\system32
-copy %SCRIPTPATH%\EVE.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\ODIN.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\DPCLAT.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\REGEDIT2.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\RADEONMOD.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\CLEANMGR.BAT %systemdrive%\windows\system32
-copy %SCRIPTPATH%\CLEANMGR2.BAT %systemdrive%\windows\system32
-copy %SCRIPTPATH%\POWERCFG3.BAT %systemdrive%\windows\system32
-copy %SCRIPTPATH%\R.BAT %systemdrive%\windows\system32
-copy %SCRIPTPATH%\1920x1080.bat %systemdrive%\windows\system32
-copy %SCRIPTPATH%\144hz.bat %systemdrive%\windows\system32
-copy %SCRIPTPATH%\PowerSettingsExplorer.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\PowerSettingsExplorer.exe.config %systemdrive%\windows\system32
-copy %SCRIPTPATH%\windows-xp-bliss-4k-lu-1920x1080.jpg %systemdrive%\windows\system32
-copy %SCRIPTPATH%\notcpucorespower2.png %systemdrive%\windows\system32
-copy %SCRIPTPATH%\TimerResolution.exe %systemdrive%\windows\system32
-copy %SCRIPTPATH%\SOUNDS.BAT %systemdrive%\windows\system32
-copy %SCRIPTPATH%\reset-all.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\restart.EXE %systemdrive%\windows\system32
-copy %SCRIPTPATH%\restart64.EXE %systemdrive%\windows\system32
-ROBOCOPY %SCRIPTPATH%\corepark3 %systemdrive%\windows\system32 /E /COPYALL /XJ /R:1 /W:1
-ROBOCOPY %SCRIPTPATH%\SHORT %HOMEPATH%\DESKTOP\SHORT /E /COPYALL /XJ /R:1 /W:1
-ROBOCOPY %SCRIPTPATH%\LNK %HOMEPATH%\DESKTOP /E /COPYALL /XJ /R:1 /W:1
-REG IMPORT %SCRIPTPATH%\SearchKit.reg
-REG IMPORT %SCRIPTPATH%\SearchKitSmall.reg
-REG IMPORT %SCRIPTPATH%\0000000INDEXKIT.reg
-REG IMPORT %SCRIPTPATH%\00KitOnlyGUID.reg
-REG IMPORT %SCRIPTPATH%\007700EVENTSYSTEMKIT.reg
-REG IMPORT %SCRIPTPATH%\A1FULLKIT.REG
-REG IMPORT %SCRIPTPATH%\KITSPP.REG
-REG IMPORT %SCRIPTPATH%\PERFTEMP2.REG
-REG IMPORT %SCRIPTPATH%\FIX3.REG
-REG IMPORT %SCRIPTPATH%\AhkCfgFix.reg
 START /WAIT %SCRIPTPATH%\APPDELETER.BAT
 START /WAIT %SCRIPTPATH%\CHAINGENERATOR3.BAT
 
@@ -101,24 +35,20 @@ echo *** If you are reading this all the scripts ran successfully. ***
 echo *** Now running final services disabler .BAT file! ***
 echo *** After that, you can become the Administrator if you want to. ***
 echo.
-echo                         [Lovingly hand-edited by MeKLiN Method]  tinychat.com/cancers
-echo                         [Sept. 16 2023: MEANT TO BE RUN ON C:\ ]  youtube.com/indicator27
+echo                         [Lovingly hand-edited by MeKLiN Method]  stumblechat.com/room/meatspace
+echo                         [Dec. 28 2026: MEANT TO BE RUN ON C:\ ]  youtube.com/indicator27
 echo                         [       with NSUDO.EXE                ]  youtube.com/genjiaeneid
 echo                         [       github.com/meklin2            ]  archive.org/details/@meklin
 echo                         [       github.com/meklin2/A1         ]  facebook.com/DrMeklin
 echo.
-echo Remember to disable the service groups one at a time, restart, and make sure your game works before proceeding.
-echo Just open SSSERV.BAT to get back to the disabler, best ran in NSUDO, which !SSSERV.BAT will open with automatically.
-echo If you choose to become Admin you will be on the built-in account after reboot with the PC name 'SYS'
+echo.
 pause
 START /WAIT %SCRIPTPATH%\SSSERV.BAT
-echo SSSERV.BAT COMPLETED
+echo APPDELETER.BAT COMPLETED
+echo CHAINGENERATOR3.BAT COMPLETED
 echo ALL TASKS COMPLETED
 echo lag loading profile on windows boot? press Ctrl Alt Del
 goto :somewhere_else
-:machine
-START /WAIT %SCRIPTPATH%\MACHINE.BAT
-echo MACHINE.BAT COMPLETED
 goto :choice2
 :somewhere_else
 echo BYE!
