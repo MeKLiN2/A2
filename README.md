@@ -6,6 +6,10 @@ For elite PC gamers who need a boost in performance. See your computer's true po
 Lowers input lag in FPS games drastically, reduces cpu usage to near-zero, and breaks every moving thing windows has under its hood forever.
 
 ## Run A2.bat with NSUDO.exe or open !A2KITNSUDO.bat
+Or, Open NSUDO.EXE, navigate to your downloads, run CHAINDELETER3.BAT and APPDELETER.BAT
+Alternatively, open notepad and copy the contents of those two scripts from this page to your own file.
+Save them as CHAINDELETER3.BAT and APPDELETER.BAT, being sure to select *all files* in the 'save as' context menu
+when saving the file from notepad, or you will have unusable APPDELETER.BAT.txt and so forth and so on.
 
 
 
