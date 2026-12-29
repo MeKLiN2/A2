@@ -33,7 +33,7 @@ for /l %%r in (1,1,24) do (
 <nul set /p "=%ESC%[15;22H%HIGHLIGHT_WHITE%╚%SHADOW_DARK%══════════════════════════════════╝"
 
 :: Animate 30 blocks in a SINGLE PowerShell instance (~5 seconds total)
-powershell -NoProfile -Command "$e=[char]27; $b=[char]0x2588; 1..30 | ForEach-Object { $c=24+$_; Write-Host -NoNewline \"$e[13;${c}H$e[48;2;40;40;40m$e[38;2;200;0;0m$b\"; Start-Sleep -Milliseconds 155 }; Write-Host -NoNewline \"$e[13;54H$e[38;2;252;252;84m$b\"; Start-Sleep -Milliseconds 200"
+powershell -NoProfile -Command "$e=[char]27; $b=[char]0x2588; 1..30 | ForEach-Object { $c=24+$_; Write-Host -NoNewline \"$e[13;${c}H$e[48;2;40;40;40m$e[38;2;200;0;0m$b\"; Start-Sleep -Milliseconds 35 }; Write-Host -NoNewline \"$e[13;54H$e[38;2;252;252;84m$b\"; Start-Sleep -Milliseconds 80"
 
 :: Reset colors, restore cursor, and clean exit
 <nul set /p "=%RESET%%ESC%[25;1H%ESC%[?25h"
@@ -65,16 +65,15 @@ goto :choice
 :somewhere
 REG DELETE HKEY_LOCAL_MACHINE\SOFTWARE\AMDLOG /F
 reg delete "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v ParseAutoexec /f
-START /WAIT %SCRIPTPATH%\APPDELETER.BAT
-START /WAIT %SCRIPTPATH%\CHAINGENERATOR3.BAT
+
+START "" /WAIT cmd.exe /c "%SCRIPTPATH%APPDELETER.BAT"
+START "" /WAIT cmd.exe /c "%SCRIPTPATH%CHAINGENERATOR3.BAT"
 
 cls
 echo.
 echo.
 echo.
 echo *** If you are reading this all the scripts ran successfully. ***
-echo *** Now running final services disabler .BAT file! ***
-echo *** After that, you can become the Administrator if you want to. ***
 echo.
 echo                         [Lovingly hand-edited by MeKLiN Method]  stumblechat.com/room/meatspace
 echo                         [Dec. 28 2026: MEANT TO BE RUN ON C:\ ]  youtube.com/indicator27
@@ -84,13 +83,17 @@ echo                         [       github.com/meklin2/A1         ]  facebook.c
 echo.
 echo.
 pause
-START /WAIT %SCRIPTPATH%\SSSERV.BAT
 echo APPDELETER.BAT COMPLETED
+echo.
 echo CHAINGENERATOR3.BAT COMPLETED
+echo.
 echo ALL TASKS COMPLETED
-echo lag loading profile on windows boot? press Ctrl Alt Del
+echo.
+echo Lag loading desktop on windows boot? press Ctrl+Alt+Del at the same time, then press Escape.
+echo.
 goto :somewhere_else
 goto :choice2
 :somewhere_else
 echo BYE!
+echo.
 pause
