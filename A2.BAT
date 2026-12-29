@@ -1,3 +1,44 @@
+@echo off
+chcp 65001 >nul
+setlocal EnableDelayedExpansion
+
+:: Generate the ASCII Escape character (0x1B)
+for /f %%a in ('echo prompt $E^| cmd') do set "ESC=%%a"
+
+:: Define Wolfenstein 3D VGA Palette
+set "BG_TEAL=%ESC%[48;2;0;64;64m"
+set "BOX_GRAY=%ESC%[48;2;168;168;168m"
+set "TEXT_BLACK=%ESC%[38;2;0;0;0m"
+set "SHADOW_DARK=%ESC%[38;2;84;84;84m"
+set "HIGHLIGHT_WHITE=%ESC%[38;2;255;255;255m"
+set "BAR_EMPTY=%ESC%[48;2;40;40;40m"
+set "RESET=%ESC%[0m"
+
+:: Hide cursor and clear screen
+<nul set /p "=%ESC%[?25l%ESC%[2J"
+
+:: Fill 80x24 screen area with VGA Teal
+set "BLANK_LINE=                                                                                "
+for /l %%r in (1,1,24) do (
+    <nul set /p "=%ESC%[%%r;1H%BG_TEAL%%BLANK_LINE%"
+)
+
+:: Draw 3D beveled dialog box (with even 34-char interior)
+<nul set /p "=%ESC%[9;22H%BOX_GRAY%%HIGHLIGHT_WHITE%╔══════════════════════════════════%SHADOW_DARK%╗"
+<nul set /p "=%ESC%[10;22H%HIGHLIGHT_WHITE%║                                  %SHADOW_DARK%║"
+<nul set /p "=%ESC%[11;22H%HIGHLIGHT_WHITE%║%TEXT_BLACK%           GET PSYCHED            %SHADOW_DARK%║"
+<nul set /p "=%ESC%[12;22H%HIGHLIGHT_WHITE%║                                  %SHADOW_DARK%║"
+<nul set /p "=%ESC%[13;22H%HIGHLIGHT_WHITE%║  %BAR_EMPTY%                              %BOX_GRAY%  %SHADOW_DARK%║"
+<nul set /p "=%ESC%[14;22H%HIGHLIGHT_WHITE%║                                  %SHADOW_DARK%║"
+<nul set /p "=%ESC%[15;22H%HIGHLIGHT_WHITE%╚%SHADOW_DARK%══════════════════════════════════╝"
+
+:: Animate 30 blocks in a SINGLE PowerShell instance (~5 seconds total)
+powershell -NoProfile -Command "$e=[char]27; $b=[char]0x2588; 1..30 | ForEach-Object { $c=24+$_; Write-Host -NoNewline \"$e[13;${c}H$e[48;2;40;40;40m$e[38;2;200;0;0m$b\"; Start-Sleep -Milliseconds 155 }; Write-Host -NoNewline \"$e[13;54H$e[38;2;252;252;84m$b\"; Start-Sleep -Milliseconds 200"
+
+:: Reset colors, restore cursor, and clean exit
+<nul set /p "=%RESET%%ESC%[25;1H%ESC%[?25h"
+echo.
+
 @ECHO OFF
 echo                *********************************************************************
 echo                ********** MeKLiN Method A1 DeSTRoYeR KIT FOR WINDOWS v3.1 **********
