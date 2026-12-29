@@ -24,7 +24,7 @@ echo Log saved to:        %LOG_FILE%
 echo Clickable BAT saved: %OUT_BAT%
 echo Reviewable REG saved:%OUT_REG%
 echo ============================================================================
-pause
+timeout /t 7
 exit /b 0
 
 :PS_SCRIPT
