@@ -5,7 +5,7 @@
 For elite PC gamers who need a boost in performance. See your computer's true power level unrestricted by under-the-hood windows apps that silently eat CPU and RAM.
 Lowers input lag in FPS games drastically, reduces cpu usage to near-zero, and breaks every moving thing windows has under its hood forever.
 
-## Run A2.bat with NSUDO.exe or open !A2KITNSUDO.bat
+## Run A2.BAT with NSUDO.EXE or open !A2KITNSUDO.BAT
 
 Or, Open NSUDO.EXE, navigate to your downloads, run CHAINDELETER3.BAT and APPDELETER.BAT
 
