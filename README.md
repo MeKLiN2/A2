@@ -13,6 +13,9 @@ Alternatively, open notepad and copy the contents of those two scripts from this
 Save them as CHAINDELETER3.BAT and APPDELETER.BAT, being sure to select *all files* in the 'save as' context menu
 when saving the file from notepad, or you will have unusable APPDELETER.BAT.txt and so forth and so on.
 
+Finally, !A2KITNSUDO.BAT can run the entire script by just double clicking it, but requires NSUDO.EXE to be in the same
+folder as the scripts. Furthermore, the scripts all must be in the same folder, if you are running them all with A2.BAT, the main file which calls the rest of the scripts.
+
 
 
 
