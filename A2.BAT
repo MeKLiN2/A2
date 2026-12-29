@@ -14,18 +14,7 @@ echo.
 set /P c=Press a key then press Enter: 
 if /I "%c%" EQU "1" goto :all
 :all
-
 :choice
-echo.
-echo HOLD DOWN ALT + C OR ESCAPE TO CLOSE THE NUL POPUPS FAST ONCE THE SCRIPT STARTS!
-echo Only hold it down for a second or so at a time. Be gentle. This is the main DOS window and it might say "Terminate
-echo Batch job (Y/N)?" Press N then enter, and A1.BAT will continue. At the end of this file, once all the batch files
-echo have run it will say ALL TASKS COMPLETED. If you don't get to the end message then you closed this window early.
-echo You can use ProcessHacker to close all the OpenWith.exe windows if they appear. If this is ran with NSudo. It doesn't
-echo matter if you set permissions for registry or files. If there is a problem booting Windows, run the script again in
-echo the Windows installer dvd/usb install boot screen. Boot to the Windows install dvd/usb .iso and open a DOS prompt
-echo by pressing Shift+F10 and navigate to where you have A1.BAT. Good luck.
-echo.
 set /P c=Are you sure you want to delete a lot of stuff? press key [Y/N] then press ENTER 
 if /I "%c%" EQU "Y" goto :somewhere
 if /I "%c%" EQU "N" goto :somewhere_else
